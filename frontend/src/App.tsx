@@ -1,4 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { MotionConfig, motion, AnimatePresence } from 'motion/react';
+import { Navbar, type AppRoute } from './components/Navbar';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
 import { ContractVaultSidebar } from './components/ContractVaultSidebar';
 import { Dropzone } from './components/Dropzone';
 import { ProgressStepper } from './components/ProgressStepper';
@@ -25,8 +29,16 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+const getInitialRoute = (): AppRoute => {
+  const path = window.location.pathname;
+  if (path === '/about') return '/about';
+  if (path === '/workspace') return '/workspace';
+  return '/';
+};
+
 export function App() {
   const { user } = useAuth();
+  const [route, setRoute] = useState<AppRoute>(getInitialRoute);
   const [activeDocId, setActiveDocId] = useState<string | null>(null);
   const [contractFilename, setContractFilename] = useState<string>('');
   const [clientContext, setClientContext] = useState<string>('');
@@ -83,6 +95,19 @@ export function App() {
   const [activePane, setActivePane] = useState<'vault' | 'canvas' | 'copilot'>('canvas');
 
   const pollingIntervalRef = useRef<number | null>(null);
+
+  const navigate = (nextRoute: AppRoute) => {
+    if (nextRoute === route) return;
+    window.history.pushState({}, '', nextRoute);
+    setRoute(nextRoute);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  useEffect(() => {
+    const onPopState = () => setRoute(getInitialRoute());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Polling contract processing status
   useEffect(() => {
@@ -209,10 +234,56 @@ export function App() {
     }) || [];
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0b0c0e] text-[#f4f4f5] font-sans selection:bg-amber-500/20 selection:text-amber-200">
-      {/* ========================================================================= */}
-      {/* COLUMN 1: LEFT CONTRACT VAULT SIDEBAR (280px)                            */}
-      {/* ========================================================================= */}
+    <MotionConfig reducedMotion="user">
+      <div
+        className={`${
+          route === '/workspace' ? 'h-screen flex flex-col overflow-hidden' : 'min-h-screen'
+        } w-full bg-[#0b0c0e] text-[#f4f4f5] font-sans selection:bg-amber-500/20 selection:text-amber-200`}
+      >
+        <Navbar
+          currentRoute={route}
+          onNavigate={navigate}
+          currentDocName={contractFilename}
+          onReset={handleNewContract}
+          isAnalyzing={isUploading}
+        />
+
+        <AnimatePresence mode="wait">
+          {route === '/' && (
+            <motion.div
+              key="home"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+            >
+              <HomePage onNavigate={navigate} />
+            </motion.div>
+          )}
+          {route === '/about' && (
+            <motion.div
+              key="about"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+            >
+              <AboutPage onNavigate={navigate} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {route === '/workspace' && (
+          <motion.div
+            key="workspace"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+            className="flex flex-1 min-h-0 w-full overflow-hidden"
+          >
+            {/* ========================================================================= */}
+            {/* COLUMN 1: LEFT CONTRACT VAULT SIDEBAR (280px)                            */}
+            {/* ========================================================================= */}
       <div className={`lg:flex ${activePane === 'vault' ? 'flex w-full z-40' : 'hidden lg:flex'}`}>
         <ContractVaultSidebar
           activeDocId={activeDocId}
@@ -235,38 +306,38 @@ export function App() {
       {/* COLUMN 2: CENTER ACTIVE CONTRACT & AUDIT CANVAS (Flex-1)                 */}
       {/* ========================================================================= */}
       <section
-        className={`flex-1 flex flex-col h-screen overflow-hidden ${
+        className={`flex-1 flex flex-col h-full overflow-hidden ${
           activePane === 'canvas' ? 'flex' : 'hidden lg:flex'
         }`}
       >
         {/* Center Header */}
-        <header className="h-14 border-b border-white/[0.06] bg-[#0c0d10] px-6 flex items-center justify-between shrink-0">
-          <div className="flex items-center space-x-3 truncate">
+        <header className="h-12 border-b border-white/[0.06] bg-[#0c0d10] px-4 sm:px-6 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center space-x-2.5 min-w-0">
             {activeDocId && analysis ? (
               <>
                 <FileText className="h-4 w-4 text-amber-400 shrink-0" />
                 <h2 className="text-xs font-bold text-white truncate max-w-md">
                   {contractFilename}
                 </h2>
-                <span className="hidden sm:inline-flex items-center space-x-1 rounded bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+                <span className="hidden sm:inline-flex items-center space-x-1 rounded bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 text-[10px] font-mono text-zinc-400 shrink-0">
                   <span>SHA-256 Verified</span>
                 </span>
               </>
             ) : (
-              <div className="flex items-center space-x-2">
-                <Sparkles className="h-4 w-4 text-amber-400" />
-                <h2 className="text-xs font-bold text-white tracking-wide">
-                  Autonomous Legal Risk Intelligence Microservice
+              <div className="flex items-center space-x-2 min-w-0">
+                <Sparkles className="h-4 w-4 text-amber-400 shrink-0" />
+                <h2 className="text-xs font-bold text-white tracking-wide truncate">
+                  Legal Audit Workbench
                 </h2>
               </div>
             )}
           </div>
 
-          <div className="flex items-center space-x-2.5">
+          <div className="flex items-center space-x-2 shrink-0">
             {analysis && (
               <button
                 onClick={() => window.print()}
-                className="hidden sm:inline-flex items-center space-x-1.5 rounded-lg border border-white/[0.08] bg-[#14161d] px-3 py-1.5 text-xs font-mono font-medium text-zinc-300 hover:border-amber-500/40 hover:text-white transition"
+                className="hidden sm:inline-flex items-center space-x-1.5 rounded-lg border border-white/[0.08] bg-[#14161d] px-3 py-1.5 text-xs font-mono font-medium text-zinc-300 hover:border-amber-500/40 hover:text-white transition whitespace-nowrap"
               >
                 <Download className="h-3.5 w-3.5 text-amber-400" />
                 <span>Export Dossier</span>
@@ -277,29 +348,46 @@ export function App() {
             {(!user || user.is_guest) && (
               <button
                 onClick={() => setIsAuthModalOpen(true)}
-                className="inline-flex items-center space-x-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition"
+                className="inline-flex items-center space-x-1.5 rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-400/20 transition whitespace-nowrap"
               >
-                <span>Save Vault (Email)</span>
+                <span>Save Vault</span>
               </button>
             )}
           </div>
         </header>
 
         {/* Center Main Scroll Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 space-y-6">
           {/* State 1: Dropzone Upload Ingestion Desk (if no contract selected) */}
           {!activeDocId && !isUploading && (
-            <Dropzone onAnalyze={handleAnalyze} isLoading={isUploading} />
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Dropzone onAnalyze={handleAnalyze} isLoading={isUploading} />
+            </motion.div>
           )}
 
           {/* State 2: Processing Progress Stepper */}
           {isUploading && !analysis && (
-            <ProgressStepper status={jobStatus} filename={contractFilename} />
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <ProgressStepper status={jobStatus} filename={contractFilename} />
+            </motion.div>
           )}
 
           {/* State 3: Contract Audit Report View */}
           {analysis && !isUploading && (
-            <div className="max-w-5xl mx-auto space-y-6 pb-28 sm:pb-36">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="max-w-5xl mx-auto space-y-6 pb-28 sm:pb-36"
+            >
               {/* Executive Risk Gauge */}
               <RiskGauge
                 score={analysis.overall_contract_risk_score}
@@ -372,7 +460,7 @@ export function App() {
                   ))
                 )}
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
       </section>
@@ -381,7 +469,7 @@ export function App() {
       {/* COLUMN 3: RIGHT PERSISTENT LEGAL COUNSEL COPILOT DOCK (380px)            */}
       {/* ========================================================================= */}
       <aside
-        className={`w-80 xl:w-96 shrink-0 h-screen flex flex-col bg-[#0d0e12] border-l border-white/[0.08] ${
+        className={`w-80 xl:w-96 shrink-0 h-full flex flex-col bg-[#0d0e12] border-l border-white/[0.08] ${
           activePane === 'copilot' ? 'flex w-full z-40' : 'hidden lg:flex'
         }`}
       >
@@ -437,7 +525,10 @@ export function App() {
         onClose={() => setIsAuthModalOpen(false)}
         canDismiss={true}
       />
-    </div>
+          </motion.div>
+        )}
+      </div>
+    </MotionConfig>
   );
 }
 

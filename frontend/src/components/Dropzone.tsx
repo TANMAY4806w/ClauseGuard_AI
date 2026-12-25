@@ -78,6 +78,20 @@ export const Dropzone: React.FC<DropzoneProps> = ({ onAnalyze, isLoading }) => {
     setIsDragOver(false);
   };
 
+  const validateAndSelectFile = (selectedFile: File) => {
+    const isPdf = selectedFile.type === 'application/pdf' || selectedFile.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      setErrorMessage('Only PDF contracts are accepted for clause extraction.');
+      return;
+    }
+    const maxBytes = 25 * 1024 * 1024;
+    if (selectedFile.size > maxBytes) {
+      setErrorMessage('File exceeds maximum size limit of 25MB.');
+      return;
+    }
+    setFile(selectedFile);
+  };
+
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragOver(false);
@@ -85,24 +99,14 @@ export const Dropzone: React.FC<DropzoneProps> = ({ onAnalyze, isLoading }) => {
 
     const droppedFiles = e.dataTransfer.files;
     if (droppedFiles.length > 0) {
-      const droppedFile = droppedFiles[0];
-      if (droppedFile.type === 'application/pdf' || droppedFile.name.endsWith('.pdf')) {
-        setFile(droppedFile);
-      } else {
-        setErrorMessage('Only PDF contracts are accepted for clause extraction.');
-      }
+      validateAndSelectFile(droppedFiles[0]);
     }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     setErrorMessage(null);
     if (e.target.files && e.target.files.length > 0) {
-      const selected = e.target.files[0];
-      if (selected.type === 'application/pdf' || selected.name.endsWith('.pdf')) {
-        setFile(selected);
-      } else {
-        setErrorMessage('Only PDF contracts are accepted for clause extraction.');
-      }
+      validateAndSelectFile(e.target.files[0]);
     }
   };
 
@@ -187,9 +191,9 @@ export const Dropzone: React.FC<DropzoneProps> = ({ onAnalyze, isLoading }) => {
         )}
 
         {/* 2-Column Executive Workbench */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
           {/* Left Column: Contract Ingestion Target (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col">
+          <div className="xl:col-span-7 flex flex-col">
             <div
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
@@ -219,7 +223,7 @@ export const Dropzone: React.FC<DropzoneProps> = ({ onAnalyze, isLoading }) => {
                       Target 01 • PDF Document
                     </span>
                     <span className="rounded border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
-                      Max 50MB
+                      Max 25MB
                     </span>
                   </div>
 
@@ -301,14 +305,14 @@ export const Dropzone: React.FC<DropzoneProps> = ({ onAnalyze, isLoading }) => {
           </div>
 
           {/* Right Column: Bargaining Position & Voice Dictation Desk (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121418] p-5 space-y-3">
+          <div className="xl:col-span-5 flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121418] p-5 space-y-3">
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-                <div>
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+                <div className="min-w-0">
                   <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
                     Target 02 • Context
                   </span>
-                  <h3 className="text-sm font-bold text-white mt-0.5">Bargaining Leverage Notes</h3>
+                  <h3 className="text-sm font-bold text-white mt-0.5 truncate">Bargaining Leverage Notes</h3>
                 </div>
 
                 {/* Voice Dictation Button (AssemblyAI v3) */}
@@ -316,7 +320,7 @@ export const Dropzone: React.FC<DropzoneProps> = ({ onAnalyze, isLoading }) => {
                   type="button"
                   onClick={toggleVoiceRecording}
                   disabled={isLoading || isConnecting}
-                  className={`inline-flex items-center space-x-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                  className={`inline-flex items-center space-x-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                     isRecording
                       ? 'bg-rose-500 text-white shadow-sm shadow-rose-500/30'
                       : 'border border-white/[0.1] bg-[#181a20] text-zinc-300 hover:border-amber-500/40 hover:text-white'

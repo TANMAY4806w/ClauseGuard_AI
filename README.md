@@ -27,6 +27,13 @@
 ![ClauseGuard AI Live Production Workspace](docs/images/clauseguard_live_demo.png)  
 *Live interactive 3-column counsel workspace running on Vercel Edge with real-time speech-to-text dialogue grounded in the Indian Contract Act, 1872.*
 
+<details>
+<summary>📸 View Architecture &amp; Pipeline Page Screenshot</summary>
+
+![ClauseGuard AI Architecture & Pipeline](docs/images/clauseguard_about.png)
+
+</details>
+
 ---
 
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)

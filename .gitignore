@@ -66,3 +66,7 @@ data/*.db
 *.swo
 .DS_Store
 Thumbs.db
+
+# Local-only interview prep notes
+INTERVIEW_PREP.md
+agent/memory/interview_prep.md

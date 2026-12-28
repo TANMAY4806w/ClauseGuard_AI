@@ -18,7 +18,7 @@
 | **API & Swagger Docs (Backend)** | [**clauseguard-ai-backend-an5b.onrender.com/docs**](https://clauseguard-ai-backend-an5b.onrender.com/docs) | 🟢 **Live (Render Native Python)** |
 | **Health & DB Keep-Alive** | [**clauseguard-ai-backend-an5b.onrender.com/health**](https://clauseguard-ai-backend-an5b.onrender.com/health) | 🟢 **Healthy (`SELECT 1` OK)** |
 | **Database Cluster** | **Supabase Cloud PostgreSQL (Tokyo Pooler)** | 🟢 **Connected & Migrated** |
-| **CI/CD & Keep-Alive Cron** | **GitHub Actions (`.github/workflows/keep_alive.yml`)** | 🟢 **Active (Runs every 6 hrs)** |
+| **CI/CD & Keep-Alive Cron** | **GitHub Actions (`.github/workflows/keep_alive.yml`)** | 🟢 **Active (Every 10 mins, 8:30 AM–9:20 PM IST)** |
 
 ---
 
@@ -87,21 +87,21 @@ flowchart TD
         Tables[("users | contracts | chat_messages")]
     end
 
-    subgraph ProcessingPipeline["5. Ingestion & Hybrid Retrieval"]
+    subgraph ProcessingPipeline["5. Ingestion & Vector Retrieval"]
         PyMuPDF["PyMuPDF Clause-Aware Hierarchy Parser"]
-        Qdrant["Qdrant Vector Database (Dense BGE + Sparse BM25)"]
+        Qdrant["Qdrant Vector Database (384-d BGE-small + Metadata Filter)"]
         FlashRank["FlashRank Cross-Encoder Reranker (<18ms CPU)"]
     end
 
     subgraph AgenticReasoning["6. LangGraph Multi-Agent Reflection Loop"]
         Supervisor["LangGraph State Machine Supervisor"]
-        MCPServer["MCP Tool Server (15+ Predatory Rules)"]
+        MCPServer["MCP Tool Server (15 Predatory Rules)"]
         Reflection["Self-Reflection Citation Verifier (Levenshtein >= 0.95)"]
-        LLM["Cascading LLM Engine (Groq Qwen/Llama -> Gemini -> Rulebase)"]
+        LLM["Cascading LLM Engine (Groq -> Gemini -> OpenRouter -> Rulebase)"]
     end
 
-    subgraph UptimeEngine["7. 24/7 Keep-Alive Automation"]
-        CronJob["GitHub Actions (0 */6 * * *)"]
+    subgraph UptimeEngine["7. Daytime Keep-Alive Automation"]
+        CronJob["GitHub Actions (*/10 3-15 * * *)"]
     end
 
     %% Flow Connections
@@ -113,7 +113,7 @@ flowchart TD
     Browser -->|Upload Contract PDF| UploadAPI
     UploadAPI <-->|Check Hash Cache| RedisCache
     UploadAPI -->|Enqueue Processing| PyMuPDF
-    PyMuPDF -->|Dense + Sparse Embeddings| Qdrant
+    PyMuPDF -->|384-d Dense Embeddings| Qdrant
     Qdrant -->|Top-25 Candidates| FlashRank
     FlashRank -->|Top-5 Re-ranked Clauses| Supervisor
     Supervisor <-->|Predatory Rule Matching| MCPServer
@@ -157,9 +157,10 @@ Every flagged risk is cross-referenced with governing statutory precedents:
 - Ephemeral 300-second token minting architecture protecting backend API credentials.
 
 ### 5. Multi-Provider Cascading LLM Fallback Resilience
-- **Tier 1 (Groq):** Ultra-fast primary inference via `qwen/qwen3.8-27b` and `llama-3.3-70b-versatile` (<800ms P95 latency).
+- **Tier 1 (Groq):** Ultra-fast primary inference via `qwen/qwen3.8-27b` and fallback `openai/gpt-oss-120b`.
 - **Tier 2 (Google Gemini):** Automatic failover to `gemma-4-26b-a4b-it` and `gemini-flash-latest` during API rate-limits.
-- **Tier 3 (Statutory Rulebase):** 100% offline deterministic fallback ensuring the system never fails or returns empty reports.
+- **Tier 3 (OpenRouter):** Free-tier fallback (`liquid/lfm-3-1.7b:free`).
+- **Tier 4 (Statutory Rulebase):** 100% offline deterministic fallback ensuring the system never fails or returns empty reports.
 
 ---
 
@@ -174,7 +175,7 @@ Every flagged risk is cross-referenced with governing statutory precedents:
 | **Backend Hosting** | Render.com | Native Python 3.11 web service with automatic CI/CD |
 | **Cloud Database** | Supabase PostgreSQL | Relational persistence with IPv4 Supavisor connection pooling |
 | **Agent Orchestration**| LangGraph & LangChain | Cyclic state-graph with reflection and citation verification |
-| **Vector DB** | Qdrant | Dense vector (BGE-small) + BM25 sparse hybrid search |
+| **Vector DB** | Qdrant | 384-d BGE-small dense vectors + `doc_id`/`category` metadata filtering |
 | **Reranker** | FlashRank (`TinyBERT-L-2-v2`) | Ultra-fast CPU cross-encoder reranker (<18ms) |
 | **Tool Protocol** | Model Context Protocol (MCP) | Typed tools for legal rule evaluation & citation checking |
 | **Cache & Queue** | Redis & Fakeredis | SHA-256 analysis report caching & job status polling |

@@ -2,8 +2,8 @@ name: ClauseGuard 24/7 Keep-Alive Uptime Engine
 
 on:
   schedule:
-    # Run every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
-    - cron: '0 */6 * * *'
+    # Run every 10 minutes to prevent Render free-tier 15-min idle sleep
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Send Keep-Alive Ping to Health Endpoint
         env:
-          APP_URL: ${{ secrets.BACKEND_URL || secrets.RENDER_URL || secrets.HF_SPACE_HOST }}
+          APP_URL: ${{ secrets.BACKEND_URL || secrets.RENDER_URL }}
         run: |
           TARGET="${APP_URL:-https://clauseguard-ai-backend-an5b.onrender.com}"
           # If target does not start with http, prepend https://

@@ -38,7 +38,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copy python dependencies
 COPY --from=builder /install /usr/local
 
-# Create non-root user for Hugging Face Spaces compatibility (UID 1000)
+# Create non-root user (UID 1000)
 RUN useradd -m -u 1000 user
 
 # Copy backend source & assets
@@ -58,9 +58,9 @@ RUN mkdir -p /app/data/raw_uploads /app/qdrant_storage && \
 
 USER user
 
-EXPOSE 7860
+EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:7860/health || exit 1
+    CMD curl -f http://localhost:8000/health || exit 1
 
-CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

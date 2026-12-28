@@ -55,7 +55,7 @@ class MultiProviderLLMClient:
                 {"role": "user", "content": prompt},
             ],
             "temperature": 0.1,
-            "max_tokens": 600,
+            "max_tokens": 900,
         }
 
         req = urllib.request.Request(url, headers=headers, data=json.dumps(payload).encode("utf-8"))
@@ -92,7 +92,7 @@ class MultiProviderLLMClient:
                     ]
                 }
             ],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 600},
+            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 900},
         }
 
         req = urllib.request.Request(url, headers=self.headers_base, data=json.dumps(payload).encode("utf-8"))

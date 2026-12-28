@@ -248,7 +248,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
                     </button>
                   </div>
 
-                  <div className="mt-2 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                  <div className="mt-2 pr-5 flex items-center justify-between text-[10px] font-mono text-zinc-500">
                     <span className="flex items-center space-x-1">
                       <Clock className="h-2.5 w-2.5" />
                       <span>{new Date(c.created_at).toLocaleDateString()}</span>

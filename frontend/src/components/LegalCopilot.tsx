@@ -34,8 +34,13 @@ function renderMarkdownContent(text: string) {
       <div key={pIdx} className="mb-2.5 last:mb-0 space-y-1">
         {lines.map((line, lIdx) => {
           const trimmed = line.trim();
-          const isBullet = trimmed.startsWith('- ') || trimmed.startsWith('• ');
-          const cleanLine = isBullet ? trimmed.replace(/^[-•]\s*/, '') : line;
+          const isHeading = /^#{1,3}\s+/.test(trimmed);
+          const isBullet = trimmed.startsWith('- ') || trimmed.startsWith('• ') || trimmed.startsWith('* ');
+          const cleanLine = isHeading
+            ? trimmed.replace(/^#{1,3}\s+/, '')
+            : isBullet
+            ? trimmed.replace(/^[-•*]\s+/, '')
+            : line;
 
           // Split by **bold** regex
           const parts = cleanLine.split(/(\*\*[^*]+\*\*)/g);
@@ -49,6 +54,14 @@ function renderMarkdownContent(text: string) {
             }
             return part;
           });
+
+          if (isHeading) {
+            return (
+              <div key={lIdx} className="pt-1 font-bold text-white text-xs sm:text-[13px]">
+                {renderedParts}
+              </div>
+            );
+          }
 
           if (isBullet) {
             return (

@@ -20,7 +20,7 @@ For deployment, I set up a 100% free production cloud:
 - Frontend is deployed on Vercel for fast global loading.
 - Backend runs on Render as a Python service.
 - Database is on Supabase PostgreSQL.
-- And I added an automated GitHub Action that pings the server every 10 minutes so it stays warm.
+- And I added an automated GitHub Action that pings the server every 10 minutes during business hours (plus a silent frontend pre-warm ping on page load) so it stays warm when reviewers visit.
 
 To test the system, I evaluated it against a 35-contract benchmark dataset. It scored 95.7% accuracy using Ragas metrics, with zero fake citations because it double-checks every quote against the original PDF before showing it to the user. The project is completely live on the web today.
 

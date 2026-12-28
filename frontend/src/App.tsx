@@ -109,6 +109,13 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  // Silent backend pre-warm on initial page load so Render wakes up while user reads Homepage
+  useEffect(() => {
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+    if (!baseUrl) return;
+    fetch(`${baseUrl.replace(/\/$/, '')}/health`, { method: 'GET', mode: 'cors' }).catch(() => {});
+  }, []);
+
   // Polling contract processing status
   useEffect(() => {
     if (!activeDocId || analysis || !isUploading) return;

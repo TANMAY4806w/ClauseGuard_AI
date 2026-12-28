@@ -139,7 +139,7 @@ flowchart TD
 - **Frontend on Vercel:** Instant global edge routing, sub-300ms initial load, automatic Single Page Application rewrites via [frontend/vercel.json](file:///C:/Users/TANMAY/OneDrive/Desktop/Resume/03_Projects/ClauseGuard_AI/frontend/vercel.json).
 - **Backend on Render:** High-performance asynchronous FastAPI microservice running on native Python 3.11 with automatic GitHub CI/CD auto-deployments.
 - **Supabase Cloud PostgreSQL:** Dual-mode persistence with IPv4 connection pooling ([aws-1-ap-northeast-1.pooler.supabase.com:5432](https://supabase.com)) and cross-DB timezone-naive UTC timestamp normalization.
-- **Automated Anti-Sleep Engine:** A GitHub Actions cron workflow ([.github/workflows/keep_alive.yml](file:///C:/Users/TANMAY/OneDrive/Desktop/Resume/03_Projects/ClauseGuard_AI/.github/workflows/keep_alive.yml)) pings `/health` every 10 minutes, executing `SELECT 1` on Supabase to keep both Render and the database active 24/7.
+- **Automated Anti-Sleep Engine:** A GitHub Actions cron workflow ([.github/workflows/keep_alive.yml](file:///C:/Users/TANMAY/OneDrive/Desktop/Resume/03_Projects/ClauseGuard_AI/.github/workflows/keep_alive.yml)) pings `/health` every 10 minutes during business hours (`03:00–15:50 UTC` / `8:30 AM–9:20 PM IST`), paired with a silent frontend pre-warm ping on initial load.
 
 ### 2. Multi-Agent LangGraph Reflection Loop with Zero Hallucinations
 - Codified MCP server auditing 15+ predatory clauses: unconstrained liability, indefinite indemnity, post-employment non-compete restraint of trade, unilateral modifications, and arbitrary termination.

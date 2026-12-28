@@ -245,7 +245,7 @@ export function App() {
       <div
         className={`${
           route === '/workspace' ? 'h-screen flex flex-col overflow-hidden' : 'min-h-screen'
-        } w-full bg-[#0b0c0e] text-[#f4f4f5] font-sans selection:bg-amber-500/20 selection:text-amber-200`}
+        } w-full bg-[#0A0D0C] text-[#f4f4f5] font-sans selection:bg-emerald-500/20 selection:text-emerald-200`}
       >
         <Navbar
           currentRoute={route}
@@ -318,11 +318,11 @@ export function App() {
         }`}
       >
         {/* Center Header */}
-        <header className="h-12 border-b border-white/[0.06] bg-[#0c0d10] px-4 sm:px-6 flex items-center justify-between gap-2 shrink-0">
+        <header className="h-12 border-b border-white/[0.06] bg-[#0A0D0C] px-4 sm:px-6 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center space-x-2.5 min-w-0">
             {activeDocId && analysis ? (
               <>
-                <FileText className="h-4 w-4 text-amber-400 shrink-0" />
+                <FileText className="h-4 w-4 text-emerald-400 shrink-0" />
                 <h2 className="text-xs font-bold text-white truncate max-w-md">
                   {contractFilename}
                 </h2>
@@ -332,7 +332,7 @@ export function App() {
               </>
             ) : (
               <div className="flex items-center space-x-2 min-w-0">
-                <Sparkles className="h-4 w-4 text-amber-400 shrink-0" />
+                <Sparkles className="h-4 w-4 text-emerald-400 shrink-0" />
                 <h2 className="text-xs font-bold text-white tracking-wide truncate">
                   Legal Audit Workbench
                 </h2>
@@ -344,9 +344,9 @@ export function App() {
             {analysis && (
               <button
                 onClick={() => window.print()}
-                className="hidden sm:inline-flex items-center space-x-1.5 rounded-lg border border-white/[0.08] bg-[#14161d] px-3 py-1.5 text-xs font-mono font-medium text-zinc-300 hover:border-amber-500/40 hover:text-white transition whitespace-nowrap"
+                className="hidden sm:inline-flex items-center space-x-1.5 rounded-lg border border-white/[0.08] bg-[#111615] px-3 py-1.5 text-xs font-mono font-medium text-zinc-300 hover:border-emerald-500/40 hover:text-white transition whitespace-nowrap"
               >
-                <Download className="h-3.5 w-3.5 text-amber-400" />
+                <Download className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Export Dossier</span>
               </button>
             )}
@@ -355,7 +355,7 @@ export function App() {
             {(!user || user.is_guest) && (
               <button
                 onClick={() => setIsAuthModalOpen(true)}
-                className="inline-flex items-center space-x-1.5 rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-400/20 transition whitespace-nowrap"
+                className="inline-flex items-center space-x-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition whitespace-nowrap"
               >
                 <span>Save Vault</span>
               </button>
@@ -422,8 +422,8 @@ export function App() {
                       onClick={() => setSelectedFilter(level)}
                       className={`inline-flex items-center space-x-1.5 rounded-lg px-2.5 py-1 text-xs font-mono font-semibold transition shrink-0 ${
                         isActive
-                          ? 'border border-amber-500/40 bg-amber-500/10 text-amber-300'
-                          : 'border border-white/[0.06] bg-[#121418] text-zinc-400 hover:text-white hover:border-white/[0.12]'
+                          ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                          : 'border border-white/[0.06] bg-[#111615] text-zinc-400 hover:text-white hover:border-white/[0.12]'
                       }`}
                     >
                       <span>{level}</span>
@@ -439,7 +439,7 @@ export function App() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-1">
                   <h3 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-widest flex items-center space-x-1.5">
-                    <ShieldAlert className="h-3.5 w-3.5 text-amber-400" />
+                    <ShieldAlert className="h-3.5 w-3.5 text-emerald-400" />
                     <span>Statutory Audit Findings ({filteredFindings.length})</span>
                   </h3>
                   <span className="text-[11px] font-mono text-zinc-600">
@@ -492,11 +492,11 @@ export function App() {
       {/* ========================================================================= */}
       {/* MOBILE / TABLET BOTTOM NAVIGATION DOCK (when screen < lg)                 */}
       {/* ========================================================================= */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 h-14 bg-[#0a0b0d] border-t border-white/[0.08] flex items-center justify-around z-50">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 h-14 bg-[#0A0D0C] border-t border-white/[0.08] flex items-center justify-around z-50">
         <button
           onClick={() => setActivePane('vault')}
           className={`flex flex-col items-center justify-center text-[10px] font-mono ${
-            activePane === 'vault' ? 'text-amber-400 font-bold' : 'text-zinc-500'
+            activePane === 'vault' ? 'text-emerald-400 font-bold' : 'text-zinc-500'
           }`}
         >
           <FileText className="h-4 w-4 mb-0.5" />
@@ -506,7 +506,7 @@ export function App() {
         <button
           onClick={() => setActivePane('canvas')}
           className={`flex flex-col items-center justify-center text-[10px] font-mono ${
-            activePane === 'canvas' ? 'text-amber-400 font-bold' : 'text-zinc-500'
+            activePane === 'canvas' ? 'text-emerald-400 font-bold' : 'text-zinc-500'
           }`}
         >
           <ShieldAlert className="h-4 w-4 mb-0.5" />
@@ -516,7 +516,7 @@ export function App() {
         <button
           onClick={() => setActivePane('copilot')}
           className={`flex flex-col items-center justify-center text-[10px] font-mono ${
-            activePane === 'copilot' ? 'text-amber-400 font-bold' : 'text-zinc-500'
+            activePane === 'copilot' ? 'text-emerald-400 font-bold' : 'text-zinc-500'
           }`}
         >
           <MessageSquare className="h-4 w-4 mb-0.5" />

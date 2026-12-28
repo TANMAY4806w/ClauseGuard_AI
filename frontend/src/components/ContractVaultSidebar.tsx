@@ -103,7 +103,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
     }
     if (score >= 40) {
       return (
-        <span className="inline-flex items-center space-x-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono font-bold text-amber-400 border border-amber-500/20">
+        <span className="inline-flex items-center space-x-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-400 border border-emerald-500/20">
           <span>{score}% ELEVATED</span>
         </span>
       );
@@ -123,7 +123,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
         {/* Brand Bar - exact h-14 height */}
         <div className="h-14 shrink-0 px-4 border-b border-white/[0.06] flex items-center justify-between bg-[#0c0d10]">
           <div className="flex items-center space-x-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
               <Shield className="h-4 w-4" />
             </div>
             <div>
@@ -145,7 +145,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
               <span
                 className={`rounded px-1.5 py-0.2 text-[9px] font-mono uppercase font-bold ${
                   user && !user.is_guest
-                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                     : 'bg-zinc-800 text-zinc-400 border border-white/[0.06]'
                 }`}
               >
@@ -170,7 +170,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
               <button
                 onClick={onOpenAuthModal}
                 title="Save contracts permanently with email"
-                className="inline-flex items-center space-x-1 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/25 transition shadow-sm"
+                className="inline-flex items-center space-x-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/25 transition shadow-sm"
               >
                 <BookmarkCheck className="h-3 w-3" />
                 <span>Save</span>
@@ -185,8 +185,8 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
             onClick={onNewContract}
             className={`w-full flex items-center justify-center space-x-2 rounded-lg py-2 px-3 text-xs font-bold transition-all ${
               activeDocId === null
-                ? 'bg-amber-600 text-white shadow-md shadow-amber-900/40 border border-amber-500/50'
-                : 'border border-white/[0.08] bg-[#14161d] text-zinc-300 hover:border-amber-500/40 hover:text-white'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/40 border border-emerald-500/50'
+                : 'border border-white/[0.08] bg-[#141b19] text-zinc-300 hover:border-emerald-500/40 hover:text-white'
             }`}
           >
             <Plus className="h-3.5 w-3.5" />
@@ -197,10 +197,10 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
         {/* Vault History Header */}
         <div className="px-4 py-2 flex items-center justify-between text-[11px] font-mono text-zinc-500 uppercase tracking-widest border-t border-white/[0.04]">
           <span className="flex items-center space-x-1.5 text-zinc-400 font-semibold">
-            <Layers className="h-3 w-3 text-amber-400" />
+            <Layers className="h-3 w-3 text-emerald-400" />
             <span>Your Contracts ({combinedContracts.length})</span>
           </span>
-          {isLoading && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-ping" />}
+          {isLoading && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />}
         </div>
 
         {/* Scrollable Contract Vault List */}
@@ -222,7 +222,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
                   onClick={() => onSelectContract(c.id)}
                   className={`group relative flex flex-col rounded-lg p-2.5 transition cursor-pointer border ${
                     isSelected
-                      ? 'border-amber-500/60 bg-amber-500/[0.1] text-white shadow-md shadow-amber-950/40'
+                      ? 'border-emerald-500/60 bg-emerald-500/[0.1] text-white shadow-md shadow-emerald-950/40'
                       : 'border-white/[0.04] bg-[#101216]/60 hover:border-white/[0.1] hover:bg-white/[0.02] text-zinc-300'
                   }`}
                 >
@@ -230,7 +230,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
                     <div className="flex items-center space-x-2 truncate pr-2">
                       <FileText
                         className={`h-3.5 w-3.5 shrink-0 ${
-                          isSelected ? 'text-amber-400' : 'text-zinc-500'
+                          isSelected ? 'text-emerald-400' : 'text-zinc-500'
                         }`}
                       />
                       <span className="text-xs font-semibold truncate leading-tight">
@@ -258,7 +258,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
                   </div>
 
                   {isSelected && (
-                    <div className="absolute right-1.5 top-1/2 -translate-y-1/2 text-amber-400 opacity-80">
+                    <div className="absolute right-1.5 top-1/2 -translate-y-1/2 text-emerald-400 opacity-80">
                       <ChevronRight className="h-3.5 w-3.5" />
                     </div>
                   )}
@@ -275,7 +275,7 @@ export const ContractVaultSidebar: React.FC<ContractVaultSidebarProps> = ({
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           <span>Statutory Grounding Active</span>
         </span>
-        <span className="text-amber-400/80">ICA 1872</span>
+        <span className="text-emerald-400/80">ICA 1872</span>
       </div>
     </aside>
   );

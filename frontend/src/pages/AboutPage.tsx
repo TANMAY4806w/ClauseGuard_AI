@@ -56,7 +56,7 @@ const BENCHMARKS = [
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] bg-[#0b0c0e] text-[#f4f4f5] bg-blueprint-grid">
+    <div className="min-h-[calc(100vh-3.5rem)] bg-[#0A0D0C] text-[#f4f4f5] bg-blueprint-grid">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-16">
         {/* Header */}
         <motion.div
@@ -65,8 +65,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           transition={{ duration: 0.4 }}
           className="space-y-4"
         >
-          <span className="inline-flex items-center space-x-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-xs font-mono text-zinc-300">
-            <Layers className="h-3.5 w-3.5 text-amber-400" />
+          <span className="inline-flex items-center space-x-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-mono text-emerald-300">
+            <Layers className="h-3.5 w-3.5 text-emerald-400" />
             <span>System Architecture &amp; Verification</span>
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -82,7 +82,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         {/* 5-Stage Pipeline */}
         <section className="space-y-6">
           <h2 className="text-xl font-bold text-white flex items-center space-x-2">
-            <GitBranch className="h-5 w-5 text-amber-400" />
+            <GitBranch className="h-5 w-5 text-emerald-400" />
             <span>5-Stage Audit Pipeline</span>
           </h2>
           <div className="relative space-y-3">
@@ -93,7 +93,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               style={{ transformOrigin: 'top' }}
-              className="hidden sm:block absolute left-10 top-8 bottom-8 w-px bg-gradient-to-b from-amber-400/50 via-amber-400/20 to-transparent"
+              className="hidden sm:block absolute left-10 top-8 bottom-8 w-px bg-gradient-to-b from-emerald-400/50 via-emerald-400/20 to-transparent"
             />
             {PIPELINE_STEPS.map((item, idx) => (
               <motion.div
@@ -104,7 +104,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 transition={{ duration: 0.3, delay: idx * 0.05 }}
                 className="relative glass-panel rounded-xl p-5 flex flex-col sm:flex-row sm:items-center gap-4"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-400/30 bg-[#14161b] font-mono text-sm font-bold text-amber-300 z-10">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-[#111615] font-mono text-sm font-bold text-emerald-400 z-10">
                   {item.step}
                 </div>
                 <div>
@@ -129,7 +129,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   <div className="flex items-center justify-between">
                     <span className="text-zinc-300">{b.metric}</span>
                     <div className="flex items-center space-x-3">
-                      <span className="font-mono font-bold text-amber-300">{b.score}</span>
+                      <span className="font-mono font-bold text-emerald-400">{b.score}</span>
                       <span className="inline-flex items-center space-x-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-mono text-emerald-400">
                         <CheckCircle2 className="h-3 w-3" />
                         <span>{b.gate}</span>
@@ -143,7 +143,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                       viewport={{ once: true }}
                       transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                       style={{ width: `${parseFloat(b.score) * 100}%`, transformOrigin: 'left' }}
-                      className="h-full rounded-full bg-gradient-to-r from-amber-400/80 to-emerald-400/80"
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500/80 to-teal-400/80"
                     />
                   </div>
                 </div>
@@ -153,12 +153,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
           <div className="glass-panel rounded-2xl p-6 space-y-4">
             <div className="flex items-center space-x-2">
-              <Cpu className="h-5 w-5 text-amber-400" />
+              <Cpu className="h-5 w-5 text-emerald-400" />
               <h2 className="text-lg font-bold text-white">Resilient Stack &amp; Privacy</h2>
             </div>
             <ul className="space-y-3 text-sm text-zinc-400">
               <li className="flex items-start space-x-2.5">
-                <Database className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <Database className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-zinc-200">Supabase PostgreSQL + RLS:</strong> Row-Level
                   Security isolates every contract and chat history per user.
@@ -172,7 +172,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </span>
               </li>
               <li className="flex items-start space-x-2.5">
-                <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-zinc-200">Clause-Only Prompts:</strong> Only the top
                   reranked clauses are sent to LLMs—never the full raw PDF.
@@ -195,7 +195,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             className="inline-flex items-center space-x-2 rounded-xl bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-white shrink-0"
           >
             <span>Open Workspace</span>
-            <ArrowRight className="h-4 w-4 text-amber-600" />
+            <ArrowRight className="h-4 w-4 text-emerald-600" />
           </button>
         </div>
       </div>

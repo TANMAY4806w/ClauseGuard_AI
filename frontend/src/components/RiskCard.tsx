@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -73,7 +74,12 @@ export const RiskCard: React.FC<RiskCardProps> = ({ item, onAskCopilot }) => {
   };
 
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#121418] p-5 transition-all hover:border-white/[0.15] shadow-sm">
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
+      className="rounded-xl border border-white/[0.08] bg-[#111615] p-5 transition-colors hover:border-emerald-500/25 shadow-sm"
+    >
       {/* Top Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
         <div className="flex items-center space-x-2">
@@ -89,10 +95,10 @@ export const RiskCard: React.FC<RiskCardProps> = ({ item, onAskCopilot }) => {
 
         {/* Verifiable Physical Citation */}
         <div className="flex items-center space-x-1.5 text-xs text-zinc-400 font-mono">
-          <Quote className="h-3 w-3 text-amber-400 shrink-0" />
+          <Quote className="h-3 w-3 text-emerald-400 shrink-0" />
           <span className="text-zinc-200 font-semibold">{cleanSection}</span>
           <span className="text-zinc-600">•</span>
-          <span className="text-amber-300/80">Page {item.citation.page}</span>
+          <span className="text-emerald-300/90">Page {item.citation.page}</span>
         </div>
       </div>
 
@@ -106,10 +112,10 @@ export const RiskCard: React.FC<RiskCardProps> = ({ item, onAskCopilot }) => {
 
       {/* Statutory Grounding Callout (Indian Contract Act, 1872) */}
       {item.statutory_compliance_note && (
-        <div className="mt-3.5 rounded-lg border border-amber-500/25 bg-amber-500/[0.04] p-3 flex items-start space-x-2.5 text-xs text-amber-200/90 font-mono">
-          <BookOpen className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="mt-3.5 rounded-lg border border-emerald-500/25 bg-emerald-500/[0.04] p-3 flex items-start space-x-2.5 text-xs text-zinc-200 font-mono">
+          <BookOpen className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <span className="font-bold text-amber-300 uppercase tracking-wider text-[10px] block mb-1">
+            <span className="font-bold text-emerald-300 uppercase tracking-wider text-[10px] block mb-1">
               Statutory Precedent • Indian Contract Act, 1872
             </span>
             <span className="text-zinc-200 leading-normal">{item.statutory_compliance_note}</span>
@@ -118,38 +124,48 @@ export const RiskCard: React.FC<RiskCardProps> = ({ item, onAskCopilot }) => {
       )}
 
       {/* Expandable Section: Verbatim Excerpt & Counter-Proposal */}
-      {isExpanded && (
-        <div className="mt-3.5 space-y-3 pt-3 border-t border-white/[0.06]">
-          {/* Verbatim Excerpt from PDF */}
-          <div className="rounded-lg border border-white/[0.06] bg-[#090a0d] p-3 text-xs">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 font-bold block mb-1">
-              Verbatim Text from Document (Page {item.citation.page})
-            </span>
-            <p className="text-zinc-300 italic font-mono leading-relaxed bg-black/30 p-2 rounded border border-white/[0.04]">
-              &ldquo;{item.citation.verbatim_text}&rdquo;
-            </p>
-          </div>
+      <AnimatePresence initial={false}>
+        {isExpanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="mt-3.5 space-y-3 pt-3 border-t border-white/[0.06]">
+              {/* Verbatim Excerpt from PDF */}
+              <div className="rounded-lg border border-white/[0.06] bg-[#0A0D0C] p-3 text-xs">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 font-bold block mb-1">
+                  Verbatim Text from Document (Page {item.citation.page})
+                </span>
+                <p className="text-zinc-300 italic font-mono leading-relaxed bg-black/30 p-2 rounded border border-white/[0.04]">
+                  &ldquo;{item.citation.verbatim_text}&rdquo;
+                </p>
+              </div>
 
-          {/* Recommended Counter-Term */}
-          <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/[0.03] p-3 text-xs">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center space-x-1">
-                <FileCheck2 className="h-3 w-3" />
-                <span>Recommended Counter-Proposal (Balanced Term)</span>
-              </span>
+              {/* Recommended Counter-Term */}
+              <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.04] p-3 text-xs">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center space-x-1">
+                    <FileCheck2 className="h-3 w-3" />
+                    <span>Recommended Counter-Proposal (Balanced Term)</span>
+                  </span>
+                </div>
+                <p className="text-zinc-200 font-mono leading-relaxed bg-black/40 p-2.5 rounded border border-emerald-500/20">
+                  {item.recommended_counter_term}
+                </p>
+              </div>
             </div>
-            <p className="text-zinc-200 font-mono leading-relaxed bg-black/40 p-2.5 rounded border border-emerald-500/20">
-              {item.recommended_counter_term}
-            </p>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Action Controls */}
       <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between">
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="inline-flex items-center space-x-1 text-xs font-mono font-semibold text-amber-400 hover:text-amber-300 transition"
+          className="inline-flex items-center space-x-1 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition"
         >
           <span>{isExpanded ? 'Hide Citation & Redline' : 'Inspect Verbatim Excerpt & Counter-Term'}</span>
           {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -159,9 +175,9 @@ export const RiskCard: React.FC<RiskCardProps> = ({ item, onAskCopilot }) => {
           {onAskCopilot && (
             <button
               onClick={() => onAskCopilot(item)}
-              className="inline-flex items-center space-x-1.5 rounded-lg border border-white/[0.08] bg-[#181a20] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:border-amber-500/40 hover:text-white transition"
+              className="inline-flex items-center space-x-1.5 rounded-lg border border-white/[0.08] bg-[#161b19] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:border-emerald-500/40 hover:text-white transition"
             >
-              <MessageSquare className="h-3 w-3 text-amber-400" />
+              <MessageSquare className="h-3 w-3 text-emerald-400" />
               <span>Discuss with Copilot</span>
             </button>
           )}
@@ -185,6 +201,6 @@ export const RiskCard: React.FC<RiskCardProps> = ({ item, onAskCopilot }) => {
           </button>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

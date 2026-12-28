@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Shield, Mail, ArrowRight, UserCheck, AlertCircle, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -48,8 +49,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, canDismis
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-md rounded-2xl border border-white/[0.1] bg-[#0e1014] p-7 shadow-2xl shadow-black/80">
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18 }}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96, y: 8 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.96, y: 8 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-md rounded-2xl border border-white/[0.1] bg-[#111615] p-7 shadow-2xl shadow-black/80"
+        >
         {canDismiss && onClose && (
           <button
             onClick={onClose}
@@ -61,11 +75,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, canDismis
 
         {/* Modal Header */}
         <div className="flex items-center space-x-3 mb-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
             <Shield className="h-6 w-6" />
           </div>
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-amber-400">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-emerald-400">
               Enterprise Access Desk
             </div>
             <h2 className="text-lg font-bold text-white tracking-tight">ClauseGuard AI</h2>
@@ -98,7 +112,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, canDismis
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
                 required
-                className="w-full rounded-lg border border-white/[0.1] bg-[#14161d] pl-10 pr-3.5 py-2.5 text-xs text-zinc-100 placeholder-zinc-600 focus:border-amber-500/60 focus:outline-none focus:ring-1 focus:ring-amber-500/40 font-mono transition"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#0A0D0C] pl-10 pr-3.5 py-2.5 text-xs text-zinc-100 placeholder-zinc-600 focus:border-emerald-500/60 focus:outline-none focus:ring-1 focus:ring-emerald-500/40 font-mono transition"
               />
             </div>
           </div>
@@ -106,10 +120,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, canDismis
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center space-x-2 rounded-lg border border-amber-500/40 bg-gradient-to-r from-amber-600 to-amber-700 py-2.5 px-4 text-xs font-bold text-white shadow-md shadow-amber-900/30 transition hover:from-amber-500 hover:to-amber-600 disabled:opacity-50"
+            className="w-full flex items-center justify-center space-x-2 rounded-lg bg-zinc-100 py-2.5 px-4 text-xs font-bold text-zinc-950 shadow-md transition hover:bg-white disabled:opacity-50"
           >
             <span>{isSubmitting ? 'Accessing Vault...' : 'Continue to Contract Vault'}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5 text-emerald-600" />
           </button>
         </form>
 
@@ -136,7 +150,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, canDismis
         <p className="mt-4 text-center text-[10px] text-zinc-600 leading-normal">
           Guest sessions are ephemeral. Log in with email anytime to permanently sync your contracts.
         </p>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
+  </AnimatePresence>
   );
 };

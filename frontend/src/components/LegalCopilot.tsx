@@ -42,7 +42,7 @@ function renderMarkdownContent(text: string) {
           const renderedParts = parts.map((part, i) => {
             if (part.startsWith('**') && part.endsWith('**')) {
               return (
-                <strong key={i} className="font-bold text-amber-200">
+                <strong key={i} className="font-bold text-emerald-200">
                   {part.slice(2, -2)}
                 </strong>
               );
@@ -53,7 +53,7 @@ function renderMarkdownContent(text: string) {
           if (isBullet) {
             return (
               <div key={lIdx} className="flex items-start space-x-1.5 ml-1 text-xs sm:text-[13px]">
-                <span className="text-amber-400 select-none shrink-0">•</span>
+                <span className="text-emerald-400 select-none shrink-0">•</span>
                 <span className="leading-relaxed">{renderedParts}</span>
               </div>
             );
@@ -230,11 +230,11 @@ export const LegalCopilot: React.FC<LegalCopilotProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#0d0e12] select-none">
+    <div className="flex flex-col h-full bg-[#0A0D0C] select-none">
       {/* Console Header - matching exactly h-14 height of other columns */}
       <div className="h-14 shrink-0 flex items-center justify-between border-b border-white/[0.06] px-4 bg-[#0c0d10]">
         <div className="flex items-center space-x-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
             <Scale className="h-3.5 w-3.5" />
           </div>
           <div>
@@ -261,7 +261,7 @@ export const LegalCopilot: React.FC<LegalCopilotProps> = ({
           {referencedSections.map((sec, i) => (
             <span
               key={i}
-              className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-amber-300 shrink-0 font-medium"
+              className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-emerald-300 shrink-0 font-medium"
             >
               {sec}
             </span>
@@ -279,7 +279,7 @@ export const LegalCopilot: React.FC<LegalCopilotProps> = ({
               className={`flex items-start space-x-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
             >
               {!isUser && (
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400 mt-1">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 mt-1">
                   <Bot className="h-3 w-3" />
                 </div>
               )}
@@ -321,11 +321,11 @@ export const LegalCopilot: React.FC<LegalCopilotProps> = ({
         {/* AI Generating Indicator */}
         {isSending && (
           <div className="flex items-start space-x-2.5">
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400 mt-1">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 mt-1">
               <Bot className="h-3 w-3" />
             </div>
             <div className="rounded-xl rounded-tl-none bg-[#121419] border border-white/[0.06] px-3.5 py-2 text-xs text-zinc-400 flex items-center space-x-2 font-mono">
-              <Sparkles className="h-3 w-3 text-amber-400 animate-spin" />
+              <Sparkles className="h-3 w-3 text-emerald-400 animate-spin" />
               <span>Analyzing Indian legal precedents & drafting response...</span>
             </div>
           </div>
@@ -344,7 +344,7 @@ export const LegalCopilot: React.FC<LegalCopilotProps> = ({
             <button
               key={idx}
               onClick={() => handleSendMessage(item)}
-              className="rounded border border-white/[0.08] bg-[#14161d] px-2.5 py-1 text-zinc-300 hover:border-amber-500/40 hover:text-amber-200 transition shrink-0 whitespace-nowrap"
+              className="rounded border border-white/[0.08] bg-[#141b19] px-2.5 py-1 text-zinc-300 hover:border-emerald-500/40 hover:text-emerald-200 transition shrink-0 whitespace-nowrap"
             >
               {item}
             </button>
@@ -397,11 +397,11 @@ export const LegalCopilot: React.FC<LegalCopilotProps> = ({
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${
               isRecording
                 ? 'border-rose-500 bg-rose-500 text-white shadow-sm shadow-rose-500/30'
-                : 'border-white/[0.08] bg-[#14161d] text-zinc-400 hover:border-amber-500/40 hover:text-white'
+                : 'border-white/[0.08] bg-[#141b19] text-zinc-400 hover:border-emerald-500/40 hover:text-white'
             }`}
             title={isRecording ? 'Stop Voice Recording' : 'Speak via AssemblyAI v3 WebSocket'}
           >
-            {isRecording ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5 text-amber-400" />}
+            {isRecording ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5 text-emerald-400" />}
           </button>
 
           {/* Text Input */}
@@ -415,14 +415,14 @@ export const LegalCopilot: React.FC<LegalCopilotProps> = ({
                 : 'Ask counsel: "How should I push back on Section 14?"...'
             }
             disabled={isSending}
-            className="flex-1 rounded-lg border border-white/[0.08] bg-[#08090b] px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-amber-500/50 focus:outline-none focus:ring-1 focus:ring-amber-500/30 font-sans"
+            className="flex-1 rounded-lg border border-white/[0.08] bg-[#0A0D0C] px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 font-sans"
           />
 
           {/* Send Button */}
           <button
             type="submit"
             disabled={!inputText.trim() || isSending}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-600 text-white shadow-sm transition hover:bg-amber-500 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-600 text-white shadow-sm transition hover:bg-emerald-500 disabled:opacity-30 disabled:cursor-not-allowed"
             title="Send Consultation Message"
           >
             {isSending ? (

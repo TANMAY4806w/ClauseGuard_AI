@@ -59,12 +59,12 @@ const FEATURES = [
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] bg-[#0b0c0e] text-[#f4f4f5] bg-blueprint-grid">
+    <div className="min-h-[calc(100vh-3.5rem)] bg-[#0A0D0C] text-[#f4f4f5] bg-blueprint-grid">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
+      <section className="relative overflow-hidden border-b border-white/[0.07]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[46rem] rounded-full bg-amber-500/10 blur-[120px]"
+          className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[46rem] rounded-full bg-emerald-500/10 blur-[120px]"
         />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
@@ -76,14 +76,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-7 space-y-6"
             >
-              <div className="inline-flex items-center space-x-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
+              <div className="inline-flex items-center space-x-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Autonomous Legal Contract Risk Intelligence</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.08]">
                 Spot hidden contract traps{' '}
-                <span className="text-amber-400">before you sign.</span>
+                <span className="text-emerald-400">before you sign.</span>
               </h1>
 
               <p className="max-w-2xl text-base sm:text-lg text-zinc-400 leading-relaxed">
@@ -98,17 +98,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.985 }}
                   onClick={() => onNavigate('/workspace')}
-                  className="inline-flex items-center space-x-2 rounded-xl bg-zinc-100 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-black/30 transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="inline-flex items-center space-x-2 rounded-xl bg-zinc-100 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-black/30 transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   <span>Launch Audit Workspace</span>
-                  <ArrowRight className="h-4 w-4 text-amber-600" />
+                  <ArrowRight className="h-4 w-4 text-emerald-600" />
                 </motion.button>
 
                 <motion.button
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.985 }}
                   onClick={() => onNavigate('/about')}
-                  className="inline-flex items-center space-x-2 rounded-xl border border-amber-400/25 bg-[#14161b] px-5 py-3 text-sm font-medium text-zinc-200 transition hover:border-amber-400/45 hover:bg-white/[0.04]"
+                  className="inline-flex items-center space-x-2 rounded-xl border border-emerald-500/25 bg-[#111615] px-5 py-3 text-sm font-medium text-zinc-200 transition hover:border-emerald-500/45 hover:bg-white/[0.04]"
                 >
                   <span>How Architecture Works</span>
                 </motion.button>
@@ -123,7 +123,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <div className="glass-panel rounded-2xl p-5 shadow-2xl space-y-4 border-amber-400/15">
+              <div className="glass-panel rounded-2xl p-5 shadow-2xl space-y-4 border-emerald-500/20">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
                   <div className="flex items-center space-x-2 min-w-0">
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500" />
@@ -136,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-white/[0.06] bg-[#0e1014] p-4 space-y-2.5">
+                <div className="rounded-xl border border-white/[0.06] bg-[#0A0D0C] p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-rose-300">
                       <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
@@ -146,13 +146,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       Page 4 · 100% Verified
                     </span>
                   </div>
-                  <p className="text-xs font-mono text-zinc-400 italic leading-relaxed border-l-2 border-amber-500/40 pl-3">
+                  <p className="text-xs font-mono text-zinc-400 italic leading-relaxed border-l-2 border-emerald-500/50 pl-3">
                     &ldquo;Contractor shall indemnify and hold harmless Client from any and all
                     claims, damages, and legal fees without limitation of liability...&rdquo;
                   </p>
                   <div className="pt-1 flex items-center justify-between text-[11px] text-zinc-400">
                     <span>Indian Contract Act §124</span>
-                    <span className="text-amber-400 font-medium">Counter-term ready</span>
+                    <span className="text-emerald-400 font-medium">Counter-term ready</span>
                   </div>
                 </div>
 
@@ -170,7 +170,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Metrics Strip */}
-      <section className="border-b border-white/[0.06] bg-[#0d0e12]/80">
+      <section className="border-b border-white/[0.06] bg-[#0A0D0C]/90">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {METRICS.map((m, idx) => (
@@ -180,9 +180,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="rounded-xl border border-white/[0.06] bg-[#12141a]/70 p-4"
+                className="rounded-xl border border-white/[0.07] bg-[#111615] p-4"
               >
-                <div className="text-2xl sm:text-3xl font-bold font-mono text-amber-400">
+                <div className="text-2xl sm:text-3xl font-bold font-mono text-emerald-400">
                   {m.value}
                 </div>
                 <div className="mt-1 text-sm font-semibold text-zinc-100">{m.label}</div>
@@ -217,7 +217,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
                 className="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-base font-semibold text-white">{feat.title}</h3>

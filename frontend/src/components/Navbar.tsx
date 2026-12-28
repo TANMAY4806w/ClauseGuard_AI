@@ -26,32 +26,32 @@ export const Navbar: React.FC<NavbarProps> = ({
   isAnalyzing,
 }) => {
   return (
-    <header className="sticky top-0 z-50 w-full overflow-x-hidden border-b border-white/[0.07] bg-[#0b0c0e]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full overflow-x-hidden border-b border-white/[0.08] bg-[#0A0D0C]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex items-center space-x-3 shrink-0">
           <button
             onClick={() => onNavigate('/')}
-            className="flex items-center space-x-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg"
+            className="flex items-center space-x-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-lg"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-400/10 text-amber-300 shadow-sm shadow-amber-500/10">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-400 shadow-sm shadow-emerald-500/10">
               <Shield className="h-4 w-4" />
             </div>
             <div className="flex items-center space-x-1">
               <span className="font-bold tracking-tight text-zinc-100 text-sm">ClauseGuard</span>
-              <span className="hidden sm:inline text-xs font-mono text-amber-300">AI</span>
+              <span className="hidden sm:inline text-xs font-mono text-emerald-400">AI</span>
             </div>
           </button>
 
-          <div className="hidden lg:flex items-center space-x-1.5 rounded-full border border-white/[0.06] bg-white/[0.02] px-2.5 py-0.5 text-[11px] text-zinc-400">
+          <div className="hidden lg:flex items-center space-x-1.5 rounded-full border border-white/[0.07] bg-white/[0.02] px-2.5 py-0.5 text-[11px] text-zinc-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <Scale className="h-3 w-3 text-amber-400/80" />
+            <Scale className="h-3 w-3 text-emerald-400/80" />
             <span>Indian Contract Act, 1872</span>
           </div>
         </div>
 
         {/* Center Navigation */}
-        <nav aria-label="Primary" className="flex items-center space-x-0.5 sm:space-x-1 rounded-xl border border-white/[0.06] bg-[#12141a] p-1 shrink-0">
+        <nav aria-label="Primary" className="flex items-center space-x-0.5 sm:space-x-1 rounded-xl border border-white/[0.07] bg-[#111615] p-1 shrink-0">
           {NAV_ITEMS.map((item) => {
             const active = currentRoute === item.route;
             return (
@@ -89,10 +89,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           ) : currentRoute !== '/workspace' ? (
             <button
               onClick={() => onNavigate('/workspace')}
-              className="hidden sm:inline-flex items-center space-x-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-amber-400"
+              className="hidden sm:inline-flex items-center space-x-1.5 rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-white"
             >
               <span>Launch App</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 text-emerald-600" />
             </button>
           ) : null}
 

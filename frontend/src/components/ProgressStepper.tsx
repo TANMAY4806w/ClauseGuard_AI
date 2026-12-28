@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { CheckCircle2, Clock, Loader2, AlertTriangle, FileSearch, Binary, Scale, ShieldCheck } from 'lucide-react';
 import type { JobStatusResponse } from '../types';
 
@@ -39,16 +40,16 @@ export const ProgressStepper: React.FC<ProgressStepperProps> = ({ status, filena
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <div className="rounded-xl border border-white/[0.08] bg-[#121418] p-8 shadow-2xl">
+      <div className="rounded-xl border border-white/[0.08] bg-[#111615] p-8 shadow-2xl">
         {/* Title */}
         <div className="flex items-center justify-between pb-6 border-b border-white/[0.06]">
           <div>
-            <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">
+            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">
               Autonomous Pipeline Active
             </span>
             <h2 className="text-xl font-bold text-white mt-1">Auditing {filename}</h2>
           </div>
-          <div className="flex items-center space-x-2 text-amber-400 font-mono text-sm font-bold">
+          <div className="flex items-center space-x-2 text-emerald-400 font-mono text-sm font-bold">
             <Loader2 className="h-4 w-4 animate-spin" />
             <span>{progressPercent}%</span>
           </div>
@@ -56,11 +57,13 @@ export const ProgressStepper: React.FC<ProgressStepperProps> = ({ status, filena
 
         {/* Progress bar */}
         <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-          <div
-            className={`h-full transition-all duration-500 ease-out ${
-              isFailed ? 'bg-rose-500' : 'bg-gradient-to-r from-amber-500 to-emerald-400'
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: `${progressPercent}%` }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className={`h-full ${
+              isFailed ? 'bg-rose-500' : 'bg-gradient-to-r from-emerald-500 to-teal-400'
             }`}
-            style={{ width: `${progressPercent}%` }}
           />
         </div>
 
@@ -87,16 +90,16 @@ export const ProgressStepper: React.FC<ProgressStepperProps> = ({ status, filena
                 key={stage.id}
                 className={`flex flex-col items-center text-center p-3.5 rounded-lg border transition-all ${
                   isCurrent
-                    ? 'border-amber-500/50 bg-amber-500/[0.04]'
+                    ? 'border-emerald-500/50 bg-emerald-500/[0.06]'
                     : isCompleted
                     ? 'border-emerald-500/30 bg-emerald-500/[0.02]'
-                    : 'border-white/[0.04] bg-[#0e1014] opacity-40'
+                    : 'border-white/[0.04] bg-[#0A0D0C] opacity-40'
                 }`}
               >
                 <div
                   className={`flex h-9 w-9 items-center justify-center rounded-lg mb-2 ${
                     isCurrent
-                      ? 'border border-amber-500/40 bg-amber-500/20 text-amber-400 animate-pulse'
+                      ? 'border border-emerald-500/40 bg-emerald-500/20 text-emerald-400 animate-pulse'
                       : isCompleted
                       ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
                       : 'border border-white/[0.06] bg-zinc-900 text-zinc-600'
@@ -120,8 +123,8 @@ export const ProgressStepper: React.FC<ProgressStepperProps> = ({ status, filena
         </div>
 
         {/* Worker Telemetry */}
-        <div className="mt-6 rounded-lg bg-[#0b0c0e] border border-white/[0.06] p-3 flex items-center space-x-2.5 text-xs font-mono text-zinc-400">
-          <Clock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+        <div className="mt-6 rounded-lg bg-[#0A0D0C] border border-white/[0.06] p-3 flex items-center space-x-2.5 text-xs font-mono text-zinc-400">
+          <Clock className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
           <span className="truncate">
             [worker_node_1] Operation: {currentStage} • Progress: {progressPercent}% • Qdrant Vector Indexing
           </span>

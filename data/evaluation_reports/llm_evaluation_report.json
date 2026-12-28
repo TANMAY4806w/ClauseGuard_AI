@@ -1,9 +1,9 @@
 {
-  "evaluation_timestamp": "2026-11-20T13:24:05Z",
+  "evaluation_timestamp": "2026-12-28T10:04:12Z",
   "metrics": {
-    "statutory_alignment_score": 0.85,
+    "statutory_alignment_score": 0.885,
     "schema_conformance_rate": 1.0,
-    "average_latency_ms": 1579.94,
+    "average_latency_ms": 9577.04,
     "circuit_breaker_groq_to_gemini": true,
     "blackout_deterministic_fallback": true
   },
@@ -18,41 +18,41 @@
     {
       "category": "TERMINATION",
       "headline": "Strict 90-Day Auto-Renewal Trap",
-      "latency_ms": 903.8,
-      "statutory_note": "While Section 27 of the Indian Contract Act, 1872, primarily addresses penalties for breach, the unilateral 90-day notice requirement for auto-renewal creates a significant imbalance in bargaining power that may be challenged as unconscionable or contrary to the principle of good faith under Section 15 (if induced by misrepresentation) or general principles of equity. Although not explicitly void under Section 23 (which targets illegal or immoral objects), such restrictive terms can be deemed unreasonable restraints on trade or unfair trade practices under the Consumer Protection Act, 2019, if the customer is a consumer, or simply unenforceable in spirit if it effectively prevents termination without disproportionate cost.",
-      "negotiation_advice": "Reject the 90-day notice period as commercially impractical and propose a mutual termination right with 30 days' written notice, or alternatively, limit the auto-renewal to a single 12-month period with a 60-day notice window, ensuring the clause does not create a perpetual lock-in without a clear exit mechanism.",
-      "statutory_alignment_score": 1.0
+      "latency_ms": 970.65,
+      "statutory_note": "While not strictly void under Section 23, the 90-day notice requirement creates a significant risk of inadvertent forfeiture of the right to terminate, potentially rendering the clause unconscionable or contrary to the principle of good faith under Section 15 if the counterparty fails to provide adequate reminders. The clause does not violate Section 27 (restraint of trade) as it pertains to the duration of the contract rather than post-termination activities, but it may be challenged under Section 28 if it effectively prevents the customer from seeking redressal or exiting due to a minor procedural lapse.",
+      "negotiation_advice": "Negotiate to reduce the notice period to 30 days and insert a mandatory 'reminder clause' requiring the vendor to send a written notice of upcoming renewal 120 days prior to expiration, with the renewal becoming void if such reminder is not sent. Alternatively, propose a 'break clause' allowing termination for convenience with 60 days' notice after the first 12 months, ensuring the customer is not locked into successive terms without a clear, manageable exit mechanism.",
+      "statutory_alignment_score": 0.875
     },
     {
       "category": "INDEMNITY",
       "headline": "Uncapped Asymmetric Indemnification",
-      "latency_ms": 2268.74,
-      "statutory_note": "{\n  \"statutory_compliance_note\": \"Under Section 23 of the Indian Contract Act, an",
-      "negotiation_advice": "Mutual indemnification strictly capped at fees paid in preceding 12 months.",
-      "statutory_alignment_score": 0.5
+      "latency_ms": 30670.4,
+      "statutory_note": "Under Section 124 of Indian Contract Act 1872, unreciprocated third-party indemnities without cap expose customer to infinite consequential liabilities.",
+      "negotiation_advice": "Propose replacing with: Mutual indemnification strictly capped at fees paid in preceding 12 months.",
+      "statutory_alignment_score": 0.75
     },
     {
       "category": "IP",
       "headline": "Post-Termination Non-Compete Lockout",
-      "latency_ms": 2015.31,
-      "statutory_note": "Under Section 27 of the Indian Contract Act, 1872 any agreement that restrains an employee from practising his trade or profession is void, and Section 23 makes clear that lack of consideration does not revive a void agreement. A blanket 24\u2011month, nationwide non\u2011compete therefore contravenes statutory public policy on commercial fairness.",
-      "negotiation_advice": "Seek to replace the clause with a narrowly tailored non\u2011solicitation or garden\u2011leave provision (e.g., 6 months, limited to the Company's key clients or confidential information) that is reasonable in scope, duration and geography, and obtain the employee's consent to a mutually acceptable carve\u2011out.",
-      "statutory_alignment_score": 0.8
+      "latency_ms": 11327.9,
+      "statutory_note": "The clause is void under Section 27 of the Indian Contract Act, 1872, which strictly prohibits any agreement that restrains a person from exercising a lawful profession, trade, or business, rendering the 24-month nationwide non-compete unenforceable. While Section 27 permits reasonable restraints on trade in the context of the sale of goodwill, it does not apply to employment contracts, making this broad restriction a statutory violation rather than a mere commercial imbalance.",
+      "negotiation_advice": "Assert the statutory voidness of the clause to demand its complete deletion, and if the counterparty insists on protection, propose a narrowly tailored non-solicitation clause limited to specific clients or employees for a reasonable duration, which is generally enforceable under Indian law.",
+      "statutory_alignment_score": 1.0
     },
     {
       "category": "LIABILITY",
       "headline": "Arbitrary Liquidated Damages Penalty",
-      "latency_ms": 1901.65,
-      "statutory_note": "Under Section 74 of the Indian Contract Act, liquidated damages are enforceable only if they represent a genuine pre-estimate of loss; a fixed $250,000 penalty irrespective of actual harm is likely to be deemed a penalty and thus unenforceable. Moreover, Section 28 bars exemption clauses that are unreasonable or oppressive, and a disproportionate penalty would be considered contrary to the principle of commercial fairness embodied in the Act.",
-      "negotiation_advice": "Propose a liquidated damages provision that caps recovery at a reasonable percentage of the contract value and ties the amount to a schedule of actual proven direct losses, or alternatively, replace the penalty with a clause limiting liability to actual damages up to the contract price.",
-      "statutory_alignment_score": 0.95
+      "latency_ms": 3862.71,
+      "statutory_note": "The clause violates Section 74 of the Indian Contract Act, 1872, which prohibits the enforcement of stipulated sums that are not a reasonable forecast of genuine pre-estimate of loss, rendering such punitive penalties void as a penalty. Furthermore, Section 27 renders any agreement in restraint of trade or business void, and while this is a liability clause, the disproportionate nature of the $250,000 fee relative to actual harm undermines the principle of good faith and commercial fairness inherent in Indian contract jurisprudence.",
+      "negotiation_advice": "Reject the fixed penalty structure and propose a liability cap tied to the total contract value, explicitly limiting recovery to actual, direct, and proven damages to align with Section 74's requirement for a reasonable pre-estimate of loss. Emphasize that uncapped or punitive liquidated damages are unenforceable in Indian courts and create unnecessary litigation risk for both parties, thereby justifying the shift to a standard indemnity framework.",
+      "statutory_alignment_score": 0.8
     },
     {
       "category": "JURISDICTION",
       "headline": "Exclusive Foreign Jurisdiction and Domestic Court Ouster",
-      "latency_ms": 810.22,
-      "statutory_note": "While Section 23 of the Indian Contract Act, 1872, permits parties to choose foreign law, the exclusive ouster of Indian courts in favor of Cayman jurisdiction creates a significant procedural barrier that may be challenged as unconscionable or contrary to public policy under Section 23 if it effectively denies the customer a reasonable forum for redress. Furthermore, such a clause risks being deemed void under Section 28 if interpreted as an unreasonable restraint on the customer's legal remedy, particularly where the customer has no substantive connection to the Cayman Islands.",
-      "negotiation_advice": "Propose a bifurcated approach: retain Cayman Islands law for governing substantive terms if commercially necessary, but replace the exclusive jurisdiction clause with a non-exclusive jurisdiction clause that permits the customer to initiate proceedings in the competent courts of their domicile, or alternatively, agree to binding arbitration under a neutral, recognized institution like SIAC or ICC to ensure enforceability and neutrality.",
+      "latency_ms": 1053.55,
+      "statutory_note": "While Section 23 of the Indian Contract Act, 1872, permits parties to choose foreign law, the exclusive ouster of Indian courts in favor of Cayman jurisdiction creates a significant procedural barrier that may be challenged as unconscionable or contrary to public policy under Section 23 if it effectively denies the customer a reasonable forum for redress. Furthermore, such a clause risks being deemed void under Section 28 if interpreted as an unreasonable restraint on the customer's legal remedy, particularly where the customer is a domestic entity with no substantive connection to the Cayman Islands.",
+      "negotiation_advice": "Propose a compromise by retaining the Cayman Islands governing law (if commercially necessary for the vendor's structure) but replacing the exclusive jurisdiction clause with a non-exclusive jurisdiction clause that permits the customer to initiate proceedings in the competent courts of their domicile, or alternatively, insist on Indian law and jurisdiction in the customer's local High Court to ensure enforceability and cost-efficiency.",
       "statutory_alignment_score": 1.0
     }
   ]
